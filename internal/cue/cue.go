@@ -301,6 +301,9 @@ func (ps *parser) cue(fields []string) error {
 		return ps.fail("CUE needs a label, and may add AFTER, ONCUE or ONEND")
 	}
 	label := fields[1]
+	if at, taken := ps.labels[label]; taken {
+		return ps.fail("cue %s is already in the stack, taken on line %d", label, at)
+	}
 	entry := Cue{Label: label, Trigger: Standby, SrcLine: ps.line}
 	switch len(fields) {
 	case 4:
